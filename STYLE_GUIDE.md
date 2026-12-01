@@ -67,10 +67,10 @@ All fonts live in `public/fonts/` and load through `src/shared/fonts.ts`, so ren
 - Headlines are at most 2 lines. Measure long text and shrink it rather than letting it clip.
 
 ### Brand
-- Brand name in text: `CLOTH & CLAW`. Sign-off tag: `EST. HEAVYWEIGHT`.
-- Brand palette, used wherever a style does not set its own: asphalt `#14171C`, amber `#F4A261`, teal `#2A9D8F`, off-white garment `#E9E3D6`, charcoal garment `#2A2C31`.
-- Cloth & Claw also makes rugged dog toys: ripstop cloth, double stitching, built to survive power chewers like Barnaby (45 lb golden retriever).
-- Garments are heavyweight: thick fleece, structured drape, visible stitching, ribbed cuffs and hems, metal hardware (aglets, eyelets, zips).
+- All brand facts (product, Barnaby, lockup, palette, tone, claim guardrails) live in `BRAND.md`. Read it first and never invent product details.
+- Brand name in text: `CLOTH & CLAW`, with the `&` in amber.
+- Brand palette, used wherever a style does not set its own: asphalt `#14171C`, amber `#F4A261`, teal `#2A9D8F`, off-white `#E9E3D6`, charcoal `#2A2C31`.
+- Current product: heavy-duty, double-stitched ripstop dog toys. Older videos covered heavyweight clothing (see `BRAND.md`).
 
 ### Motion and determinism (hard rules)
 - Drive everything from `useCurrentFrame()` with `interpolate()`, `spring()` and `Easing`.

@@ -11,4 +11,5 @@ Remotion + Three.js + FFmpeg studio for Cloth and Claw vertical videos (1080x192
 - Remotion agent skills are in `.agents/skills/` (symlinked from `.claude/skills`).
 - Reference screenshots for the quality bar are in `docs/style-references/`.
 - When the user attaches 8-10 scene images with a script, follow `IMAGE_PIPELINE.md` (run `scripts/image-story/setup.sh` first).
+- Read `BRAND.md` before any script or caption. It holds all brand facts and claim guardrails. Never invent product details.
 - Every Cloth & Claw dog-toy video follows `VIRAL_FORMULA.md` (user-supplied 3D images, bait-and-switch deadpan script, twist at ~20-24s, looping last line). Do not hand-draw characters for these.

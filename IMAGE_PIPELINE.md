@@ -1,5 +1,7 @@
 # Image-to-Video Pipeline
 
+Creative rules (story structure, twist timing, looping): see `VIRAL_FORMULA.md`. Check the script against its checklist before step 2.
+
 **Trigger:** the user attaches a batch of 8 to 10 sequential scene images (`cut01.png` … `cut10.png`, or images attached in order) together with a cut-by-cut script.
 
 **Output:** a ~30 s, 1080x1920, 30 fps MP4 at `out/<slug>.mp4`, committed and pushed for iPad download.
@@ -61,7 +63,7 @@ Run this first in every new session. Cloud containers start fresh, so edge-tts m
 - pan left, pan up and pan right at 1.14x
 - punch-out, `1.18x → 1.0x`
 
-On `[impact]` cuts it adds handheld shake (`Math.sin(frame * 1.7) * 6` px on x, plus a matching cosine on y) and a 1.08x scale hit on the first frames.
+On `[impact]` cuts it adds handheld shake (`Math.sin(frame * 1.8) * 6` px on x, plus a matching cosine on y) and a 1.08x scale hit on the first frames.
 
 Transitions alternate between hard cuts and fast whip-pans. In a whip-pan, the old and new images slide together with motion blur over 6 frames.
 
@@ -73,7 +75,7 @@ A subtle vignette and per-frame film grain sit over everything, so the images bl
 - SFX play at volume 0.2, about **-14 dB under the voice** (thud slightly hotter).
 
 ### 5. Word-by-word captions
-- Captions are built with `@remotion/captions` (`createTikTokStyleCaptions`) from the edge-tts word timestamps. Pages never straddle two cuts.
+- Captions are built with `@remotion/captions` (`createTikTokStyleCaptions`) from the edge-tts word timestamps. Pages hold 2 to 4 words and never straddle two cuts.
 - Style: Inter 900, about 92 px, uppercase, white, `WebkitTextStroke: "4px black"` with a heavy black shadow, centred in the lower safe zone at y ≈ 1220.
 - The word being spoken turns **yellow** `#FFE14D` with a small pop. Script keywords show in **coral** `#FF6B4A`.
 

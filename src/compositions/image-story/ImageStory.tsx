@@ -82,7 +82,7 @@ const Scene: React.FC<{ cut: Cut; slug: string; offsetX?: number; blur?: number 
       break;
   }
   if (cut.impact) {
-    tx += Math.sin(frame * 1.7) * 6;
+    tx += Math.sin(frame * 1.8) * 6;
     ty += Math.cos(frame * 2.3) * 6;
     scale *= interpolate(local, [0, 6], [1.08, 1], ease);
   }
@@ -124,7 +124,16 @@ const Captions: React.FC<{ timeline: Timeline }> = ({ timeline }) => {
         timestampMs: (w.startMs + w.endMs) / 2,
         confidence: 1,
       }));
-      return createTikTokStyleCaptions({ captions: caps, combineTokensWithinMilliseconds: 750 }).pages;
+      const pages = createTikTokStyleCaptions({ captions: caps, combineTokensWithinMilliseconds: 750 }).pages;
+      // Max 4 words on screen at once.
+      return pages.flatMap((pg) => {
+        const out: typeof pages = [];
+        for (let k = 0; k < pg.tokens.length; k += 4) {
+          const tokens = pg.tokens.slice(k, k + 4);
+          out.push({ ...pg, tokens, text: tokens.map((t) => t.text).join(""), startMs: tokens[0].fromMs, durationMs: tokens[tokens.length - 1].toMs - tokens[0].fromMs });
+        }
+        return out;
+      });
     });
   }, [timeline]);
   const keywords = useMemo(() => new Set(timeline.keywords.flatMap((k) => k.toLowerCase().split(/\s+/))), [timeline]);

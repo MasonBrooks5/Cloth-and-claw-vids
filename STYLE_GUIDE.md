@@ -29,6 +29,21 @@ Ignore the Instagram player UI in the screenshots (avatar, timer bar, mute icon)
 
 ---
 
+## Pacing rules (mandatory, every style)
+
+These override any slower timing in a style blueprint. Our videos must never feel slow.
+
+1. **3-Second Camera Cut Rule.** Never hold one static camera framing for more than 90 frames (3 s). Every 3 to 4 s must land a hard camera cut, a macro punch-in zoom, an X-ray or cross-section reveal, or a scene switch. A scene longer than 90 frames needs an internal punch-in or reframe at or before its 90th frame. Slow drift alone does not count.
+2. **Immediate Frame-1 Motion.** Every cut starts mid-action. On the first frame of a cut, the main subject is already moving and its key labels are already on screen or slamming in (landed within 6 frames). Never wait for labels or characters to fade in one by one, and never stagger reveals across seconds.
+3. **Snappy voiceover.** Always generate `edge-tts` at `rate="+22%"`, then trim silence so each line starts and stops tight on its cut. Place each line 0 to 3 frames after its cut, and make sure it ends before the next cut. If a line overruns its cut, rewrite it shorter. Do not slow the picture down to fit it.
+   ```
+   python3 -m edge_tts --voice en-US-AndrewNeural --rate=+22% --text "<line>" --write-media raw.mp3
+   ffmpeg -i raw.mp3 -af "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.12:stop_threshold=-45dB:stop_silence=0.06" line.mp3
+   ```
+   In the cloud container, run edge-tts with `SSL_CERT_FILE=/root/.ccr/ca-bundle.crt` and `--proxy "$HTTPS_PROXY"`, and retry when the service drops the connection.
+
+---
+
 ## House rules (every style)
 
 ### Format
@@ -54,7 +69,8 @@ All fonts live in `public/fonts/` and load through `src/shared/fonts.ts`, so ren
 ### Brand
 - Brand name in text: `CLOTH & CLAW`. Sign-off tag: `EST. HEAVYWEIGHT`.
 - Brand palette, used wherever a style does not set its own: asphalt `#14171C`, amber `#F4A261`, teal `#2A9D8F`, off-white garment `#E9E3D6`, charcoal garment `#2A2C31`.
-- Products are heavyweight garments: thick fleece, structured drape, visible stitching, ribbed cuffs and hems, metal hardware (aglets, eyelets, zips).
+- Cloth & Claw also makes rugged dog toys: ripstop cloth, double stitching, built to survive power chewers like Barnaby (45 lb golden retriever).
+- Garments are heavyweight: thick fleece, structured drape, visible stitching, ribbed cuffs and hems, metal hardware (aglets, eyelets, zips).
 
 ### Motion and determinism (hard rules)
 - Drive everything from `useCurrentFrame()` with `interpolate()`, `spring()` and `Easing`.
@@ -195,4 +211,5 @@ Studio 3D close-up.
    ```
    ffmpeg -v error -i out/<video-name>.mp4 -vf "select=eq(n\,FRAME)" -vframes 1 /tmp/frame.png
    ```
-4. **Ship.** Commit the source and `out/<video-name>.mp4`, then push to the working branch so the MP4 can be downloaded on an iPad. `.gitignore` keeps `out/*.mp4` tracked.
+4. **Pacing check.** Before rendering, list every cut with its frame range. Confirm none holds a static framing longer than 90 frames, every cut opens mid-action, and every voiceover line fits inside its cut.
+5. **Ship.** Commit the source and `out/<video-name>.mp4`, then push to the working branch so the MP4 can be downloaded on an iPad. `.gitignore` keeps `out/*.mp4` tracked.

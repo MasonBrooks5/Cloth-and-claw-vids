@@ -14,12 +14,14 @@ The single source of truth about the brand. Read it before writing any script, l
 - The enemy in our stories: fluffy pet-store plush that dies in under a minute and leaves stuffing all over the rug.
 
 ### History: earlier clothing videos
-The first three videos (`cloth-and-claw-claymation`, `taco-run-mission`, `penguins-built-different`) pitched Cloth & Claw as a **heavyweight clothing brand**: oversized 500 GSM cotton hoodies, wide-leg denim, the tag `EST. HEAVYWEIGHT`. Since the Barnaby video, the user has called it a **dog toy brand**.
+The first three videos (`cloth-and-claw-claymation`, `taco-run-mission`, `penguins-built-different`) pitched Cloth & Claw as a **heavyweight clothing brand**: oversized 500 GSM cotton hoodies, wide-leg denim, the tag `EST. HEAVYWEIGHT`. Since the fourth video (`cloth-and-claw-barnaby`), the user has called it a **dog toy brand**.
 - **Open question for the user:** does the clothing line still exist, or is it dog toys only? Until answered, **every new video is about dog toys**. Never mix hoodies or "500 GSM cotton" into a toy video.
 
 ## Recurring character
 
-- **Barnaby**: a 45 lb (20 kg) golden retriever, the brand's power chewer. Use him in toy videos unless the script says otherwise.
+- **Laska** is the brand's dog and power chewer. Use Laska in every toy video unless the script says otherwise.
+- **Unconfirmed:** breed, size, weight and pronouns. The old character Barnaby was a 45 lb golden retriever. Don't assume Laska is the same. Use the dog in the user's scene images, and ask before putting breed or weight on screen.
+- **Barnaby is retired.** He appears only in the past video `cloth-and-claw-barnaby.mp4`. Never use the name Barnaby in new videos.
 
 ## Name and lockup
 
@@ -37,14 +39,17 @@ The first three videos (`cloth-and-claw-claymation`, `taco-run-mission`, `pengui
 ## Voice and tone
 
 - Deadpan, sarcastic, never a commercial. Bait-and-switch: an absurd or serious hook first, with the brand as the twist at ~20 to 24 s, and the last line looping back to the first. See `VIRAL_FORMULA.md`.
-- Narrator: edge-tts `en-US-AndrewNeural` (alternate `en-US-ChristopherNeural`).
-  - Image-pipeline videos run at `+20%` (`IMAGE_PIPELINE.md`, `VIRAL_FORMULA.md`).
-  - Code-drawn style videos run at `+22%` (`STYLE_GUIDE.md` pacing rules).
+- **Narrator voice: changing.** The user is sending a reference for the voice they want. Until it's chosen, the fallback is edge-tts `en-US-AndrewNeural` (alternate `en-US-ChristopherNeural`): `+20%` for image-pipeline videos and `+22%` for code-drawn style videos.
+- Voice licensing:
+  - These are ads, so the voice must be cleared for commercial use.
+  - The ElevenLabs free plan is non-commercial only and needs attribution. A paid plan is required for ads.
+  - Kokoro-82M (open source, Apache-2.0, runs locally for free) is the free option cleared for commercial use.
+  - Never clone a real person's voice without their consent.
 
 ## Claims and legal guardrails
 
 - **No made-up specs.** Don't invent prices, materials, weights, warranties, "indestructible" or lifetime guarantees, chew-test numbers or certifications. Use only what is listed above or what the user provides.
-- **Obvious jokes only.** Exaggerated numbers must read as comedy, like Barnaby's "14,000 PSI" with glowing red eyes. A real golden retriever bites at a few hundred PSI. Flag any exaggeration that could pass as a real product claim.
+- **Obvious jokes only.** Exaggerated numbers must read as comedy, like the "14,000 PSI" jaw meter in the Barnaby video with glowing red eyes. A real golden retriever bites at a few hundred PSI. Flag any exaggeration that could pass as a real product claim.
 - **Other brands:** real names (Taco Bell, Chipotle, Honda and so on) appear as plain text only. Never use their logos, fonts or trade dress.
 - Dog safety: don't depict or suggest unsafe use, such as swallowing toy parts or leaving a power chewer unsupervised with shredded toys, as a good thing.
 

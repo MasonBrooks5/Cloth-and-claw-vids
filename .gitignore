@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore render scratch, but keep final MP4s so they can be downloaded from GitHub.
+out/*
+!out/*.mp4

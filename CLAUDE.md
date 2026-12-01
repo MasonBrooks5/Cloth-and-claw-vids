@@ -10,3 +10,4 @@ Remotion + Three.js + FFmpeg studio for Cloth and Claw vertical videos (1080x192
 - Use deterministic animation only: no `Math.random()`, no CSS animations, no `useFrame()`.
 - Remotion agent skills are in `.agents/skills/` (symlinked from `.claude/skills`).
 - Reference screenshots for the quality bar are in `docs/style-references/`.
+- When the user attaches 8-10 scene images with a script, follow `IMAGE_PIPELINE.md` (run `scripts/image-story/setup.sh` first).
